@@ -566,13 +566,56 @@ mean_k = np.mean(sims)
 #Variance of above
 var_k = np.var(sims,ddof=1)
 print(sims, p_k, mean_k,var_k)
-"""
+
 #bernouli P(X=1|p=0.3)
 from scipy import stats
 D = stats.bernoulli(p=0.3)
 P = D.pmf(1)
 M = D.mean()
 print(D, P, M)
-#git remote -v
-#origin  https://ghp____@github.com/Pawan-k8/pythonAI (fetch)
-#origin  https://ghp____@github.com/Pawan-k8/pythonAI (push)
+
+#normal std , mormal P(Z<1)
+from scipy import stats
+D = stats.norm.cdf(1)
+M = D.mean()
+print(D, M)
+
+#bayes P(A|B)= P(B|A)P(A)/P(B)
+#prior =0.5, likelihood=0.9, marg=0.6
+prior = 0.5 #P(A)
+likelihood = 0.9 #P(B|A)
+marginal = 0.6 #P(B)
+posterior = (likelihood * prior) / marginal
+print(posterior)
+
+#Expected value E[X]= sum x P(x); dice roll x=1-6 eq prob
+x = np.array([1,2,3,4,5,6]) #possible outcomes
+P_x = np.array([1/6]*6) #probability of each outcome
+E_X = np.sum(x * P_x) #expected value of a dice roll
+print(E_X)
+
+#Covariance of two vars cov(x,y)= E[(x-E[x])(y-E[y])]
+x = np.array([1,1])
+y = np.array([2,2])
+E_x = np.mean(x)
+E_y = np.mean(y)
+cov_xy = np.mean((x - E_x) * (y - E_y))
+print(cov_xy)
+
+
+#Correlation corr(x,y) = cov(x,y) / (std(x)*std(y))
+#cov = 1, std_x = 1, std_y = 2
+cov_xy = 1
+std_x = 1
+std_y = 2
+corr_xy = cov_xy / (std_x * std_y)
+print(corr_xy)
+
+#PMF
+from scipy import stats
+P = np.array([2,1,3,3,2,1,4,2,3,3,1,1,1]) #data
+values = np.unique(P, return_counts=True)
+counts = values[1]
+pmf = counts / len(P)
+print(pmf)
+"""
