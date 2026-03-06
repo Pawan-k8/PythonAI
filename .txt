@@ -1,0 +1,12 @@
+n = actual positives
+TP = t = received positives # n-y
+FP = x = false positives
+FN = y = false negetives
+precision = t/(t+x) #to acheive ideal o/p, 
+                    #x,y should be always near to 0
+recall = t/(t+y) = t/(n+y-y) = t/n
+F1 score = (2*(precision*recall)/(precision+recall))
+MSE => pred= [1.1,1.9]
+y = [1,2]
+y_pred = (1.1-1)(1.9-2) = (0.1)(-0.1)
+softmax = exp(i)/sum(exp(j_k))

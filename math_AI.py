@@ -618,4 +618,75 @@ values = np.unique(P, return_counts=True)
 counts = values[1]
 pmf = counts / len(P)
 print(pmf)
+
+#sampling distribution
+#mean of 10 samplea from normal dist with mean 0, std 1
+import numpy as np
+sample = np.random.normal(0,1,10)
+sample_mean = np.mean(sample)
+print(sample_mean)
+
+#Mode of a dataset
+from scipy import stats
+data = [2,2,1,2,3,2,4,1]
+mode = stats.mode(data)
+print(mode)
+
+#poisson distribution P(X=k) = (λ^k * e^-λ) / k!
+from scipy import stats
+lambda_ = 2
+k = 0
+D = stats.poisson(mu=lambda_)
+P = D.pmf(k)
+print(D, P)
+
+#confidence interval for mean of normal dist with known std
+import scipy.stats as stats
+import numpy as np
+import math
+mean = 5
+std = 2
+n = 25
+alpha = 0.05
+z = stats.norm.ppf(1 - alpha/2)
+margin_of_error = 0.8
+ci_lower = mean - margin_of_error
+ci_upper = mean + margin_of_error
+print(f"Confidence Interval: [{ci_lower}, {ci_upper}]")
+"""
+###AI context for loss minimalization
+"""
+#MSE loss : y= #actual, y_pred = predicted
+#pred=[1.1,1.9] #actual=[1,2]
+#mean((y-y_pred)^2)
+import numpy as np
+y_pred = np.array([1.1, 1.9])
+y = np.array([1, 2])
+mse = np.mean((y - y_pred) ** 2)
+print(mse)
+
+#Gradient step for w in linear reg: loss deriv=-0.5, lr=0.01; Δw=0.005
+dl_dw = -0.5
+lr = 0.01
+delta_w = lr * dl_dw
+print(delta_w)
+
+#softmax function for class probabilities
+import numpy as np
+def softmax(logits):
+    exp_logits = np.exp(logits - np.max(logits)) #for numerical stability
+    probabilities = exp_logits / np.sum(exp_logits)
+    return probabilities
+logits = np.array([0.1, 1.0, 2.0])
+probs = softmax(logits)
+print(probs)
+
+#PCA idea; eigenvalues of cov matrix, largest first
+import numpy as np
+from sklearn.decomposition import PCA
+data = np.array([[2.5, 2.4], [0.5, 0.7], [2.2, 2.9], [1.9, 2.2], [3.1, 3.0], [2.3, 2.7], [2, 1.6], [1, 1.1], [1.5, 1.6], [1.1, 0.9]])
+pca = PCA(n_components=2)
+pca.fit(data)
+eigenvalues = pca.explained_variance_
+print(eigenvalues)
 """
